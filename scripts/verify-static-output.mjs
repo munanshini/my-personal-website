@@ -83,6 +83,13 @@ assertText('words/vibe-coding/index.html', 'words/vibe-coding/agent-loop/index.h
 assertText('words/vibe-coding/agent-loop/index.html', '<title>Agent Loop 策略地图 · 张楠</title>')
 assertText('words/vibe-coding/agent-loop/index.html', 'href="../"')
 assertText('words/vibe-coding/agent-loop/index.html', "$('play').addEventListener('click',playPause)")
+assertExists('words/vibe-coding/aichuxing/index.html')
+assertExists('words/vibe-coding/aichuxing/share.jpg')
+assertExists('words/vibe-coding/aichuxing/img/bg.webp')
+assertText('words/vibe-coding/index.html', 'words/vibe-coding/aichuxing/index.html')
+assertText('words/vibe-coding/aichuxing/index.html', '<title>爱出行 · 出差旅行行前准备</title>')
+assertText('words/vibe-coding/aichuxing/index.html', 'href="../"')
+assertText('words/vibe-coding/aichuxing/index.html', 'https://zhangnanai.com/words/vibe-coding/aichuxing/')
 
 assertText('words/index.html', '交互设计实验室')
 assertText('words/interaction-design/index.html', '交互设计实验室')

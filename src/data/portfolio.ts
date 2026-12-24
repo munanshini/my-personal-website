@@ -787,6 +787,7 @@ export const wordChannelEntries: Record<WordChannelSlug, WordChannelEntry[]> = {
   ],
   videos: [],
   'vibe-coding': [
+    { slug: 'aichuxing', type: 'WEB APP', title: '爱出行', description: '出差、旅行出发前，选好城市和日期，一次看清天气、穿着、当地礼仪、出发时间和行李清单，覆盖 15 座国内外城市。', date: '2026.12', href: '/words/vibe-coding/aichuxing/index.html' },
     { slug: 'agent-loop', type: 'INTERACTIVE LAB', title: 'Agent Loop 策略地图', description: '跟随 Coding Agent 的决策、执行与反馈循环，点击节点查看数据，逐步观察代码修复、测试与交付。', date: '2026.09', href: '/words/vibe-coding/agent-loop/index.html' },
   ],
   'interaction-design': designProjects.map(project => ({ slug: project.slug, type: project.category, title: project.title, description: project.summary, href: `/words/interaction-design/${project.slug}/` })),
