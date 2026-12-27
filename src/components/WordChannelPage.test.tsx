@@ -17,7 +17,7 @@ describe('WordChannelPage', () => {
     render(<MemoryRouter initialEntries={['/words/vibe-coding/']}><WordChannelPage channel={wordChannels[2]} /></MemoryRouter>)
 
     expect(screen.getByRole('heading', { name: 'Vibe Coding 实验室' })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: /爱出行/ })).toHaveAttribute('href', '../../words/vibe-coding/aichuxing/index.html')
+    expect(screen.getByRole('link', { name: /爱出行/ })).toHaveAttribute('href', '../../words/vibe-coding/aichuxing-next/index.html')
     expect(screen.getByRole('link', { name: /Agent Loop 策略地图/ })).toHaveAttribute('href', '../../words/vibe-coding/agent-loop/index.html')
   })
 

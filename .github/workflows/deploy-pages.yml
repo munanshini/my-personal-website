@@ -4,6 +4,9 @@ on:
   push:
     branches: [codex/portfolio-v1]
   workflow_dispatch:
+  # 每 6 小时重新部署一次，给「爱出行」换上新的天气预报（北京时间 0、6、12、18 点 17 分前后）
+  schedule:
+    - cron: '17 4,10,16,22 * * *'
 
 permissions:
   contents: read
@@ -25,6 +28,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build:pages
+      - run: node scripts/fetch-aichuxing-weather.mjs dist
+        continue-on-error: true
+        timeout-minutes: 5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
