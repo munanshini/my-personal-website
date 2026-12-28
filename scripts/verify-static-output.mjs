@@ -87,7 +87,7 @@ assertExists('words/vibe-coding/aichuxing/index.html')
 assertExists('words/vibe-coding/aichuxing/share.jpg')
 assertExists('words/vibe-coding/aichuxing/img/bg.webp')
 assertText('words/vibe-coding/index.html', 'words/vibe-coding/aichuxing-next/index.html')
-assertText('words/vibe-coding/aichuxing-next/index.html', '<title>爱出行 1.8</title>')
+assertText('words/vibe-coding/aichuxing-next/index.html', '<title>爱出行 1.9</title>')
 for (const file of ['sw.js', 'share.jpg', 'plane.webp', 'weather-cities.json', 'weather-near-cities.json', 'n/wutong.webp']) assertExists(`words/vibe-coding/aichuxing-next/${file}`)
 const aichuxingVoices = [...new Set(readFileSync(resolve(root, 'words/vibe-coding/aichuxing-next/index.html'), 'utf8').match(/voice-[\w-]+\.mp3/g) ?? [])]
 if (aichuxingVoices.length !== 2) throw new Error('Expected both Aichuxing voice files')
