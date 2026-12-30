@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npm run build:aliyun",
-    "build:aliyun": "tsc -b && vite-react-ssg build --mode aliyun",
+    "build": "npm run build:main",
+    "build:main": "tsc -b && vite-react-ssg build --mode aliyun",
+    "build:aliyun": "npm run build:main",
     "build:pages": "tsc -b && vite-react-ssg build --mode pages",
     "verify:static": "node scripts/verify-static-output.mjs",
     "test": "vitest run"
