@@ -1,0 +1,83 @@
+---
+name: Deploy Aliyun OSS + CDN
+
+# Publishes the main site (zhangnanai.com) on every push to the default branch.
+# Required configuration (GitHub repo Settings -> Secrets and variables -> Actions):
+#   Secrets:   ALIYUN_ACCESS_KEY_ID, ALIYUN_ACCESS_KEY_SECRET
+#              (a least-privilege RAM user: oss:PutObject/ListObjects/DeleteObject
+#               on the site bucket only, plus cdn:RefreshObjectCaches)
+#   Variables: ALIYUN_OSS_BUCKET   (bucket name only, e.g. zhangnanai-site)
+#              ALIYUN_REGION_ID    (bucket region, e.g. cn-shenzhen)
+#              ALIYUN_CDN_DOMAIN   (optional, defaults to zhangnanai.com)
+# The workflow fails clearly when required values are missing; it never
+# silently skips deployment. NOTE: `oss sync --delete` mirrors dist/ into the
+# bucket root, so the bucket must be dedicated to this site.
+
+on:
+  push:
+    branches: [codex/portfolio-v1]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-aliyun
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      ALIYUN_ACCESS_KEY_ID: ${{ secrets.ALIYUN_ACCESS_KEY_ID }}
+      ALIYUN_ACCESS_KEY_SECRET: ${{ secrets.ALIYUN_ACCESS_KEY_SECRET }}
+      ALIYUN_OSS_BUCKET: ${{ vars.ALIYUN_OSS_BUCKET }}
+      ALIYUN_REGION_ID: ${{ vars.ALIYUN_REGION_ID }}
+      ALIYUN_CDN_DOMAIN: ${{ vars.ALIYUN_CDN_DOMAIN || 'zhangnanai.com' }}
+    steps:
+      - name: Check Aliyun configuration
+        run: |
+          missing=()
+          for name in ALIYUN_ACCESS_KEY_ID ALIYUN_ACCESS_KEY_SECRET ALIYUN_OSS_BUCKET ALIYUN_REGION_ID; do
+            if [ -z "${!name}" ]; then missing+=("$name"); fi
+          done
+          if [ "${#missing[@]}" -gt 0 ]; then
+            echo "::error::Missing required GitHub Actions configuration: ${missing[*]}"
+            echo "Add secrets ALIYUN_ACCESS_KEY_ID / ALIYUN_ACCESS_KEY_SECRET and variables ALIYUN_OSS_BUCKET / ALIYUN_REGION_ID under Settings -> Secrets and variables -> Actions, then re-run this workflow."
+            exit 1
+          fi
+          if ! printf '%s' "$ALIYUN_OSS_BUCKET" | grep -Eq '^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$'; then
+            echo "::error::ALIYUN_OSS_BUCKET must be the bucket name only (no oss:// prefix, no path)."
+            exit 1
+          fi
+          if ! printf '%s' "$ALIYUN_REGION_ID" | grep -Eq '^[a-z]{2}-[a-z]+(-[0-9])?$'; then
+            echo "::error::ALIYUN_REGION_ID must look like a region id, e.g. cn-shenzhen."
+            exit 1
+          fi
+          if ! printf '%s' "$ALIYUN_CDN_DOMAIN" | grep -Eq '^[a-zA-Z0-9.-]+$'; then
+            echo "::error::ALIYUN_CDN_DOMAIN must be a plain domain, e.g. zhangnanai.com."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build:aliyun
+      - run: npm run verify:static -- aliyun
+
+      - uses: aliyun/setup-aliyun-cli-action@v1
+      - name: Upload dist/ to OSS and refresh CDN
+        run: |
+          aliyun configure set --profile default --mode AK \
+            --access-key-id "$ALIYUN_ACCESS_KEY_ID" \
+            --access-key-secret "$ALIYUN_ACCESS_KEY_SECRET" \
+            --region "$ALIYUN_REGION_ID"
+          aliyun oss sync ./dist/ "oss://${ALIYUN_OSS_BUCKET}/" --force --delete
+          aliyun cdn RefreshObjectCaches \
+            --ObjectPath "https://${ALIYUN_CDN_DOMAIN}/" \
+            --ObjectType Directory
+          echo "Deployed to oss://${ALIYUN_OSS_BUCKET}/ and requested CDN refresh for https://${ALIYUN_CDN_DOMAIN}/"
