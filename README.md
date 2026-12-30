@@ -39,6 +39,15 @@
 
 GitHub Pages 工作流只构建备用站：它带 `noindex` 且不生成 `sitemap.xml`，不会与主域名争夺搜索收录。
 
+## AI 前沿简报与主站自动部署
+
+- `/now/` 页面下方的「AI 前沿简报」读取 `src/data/aiBriefing.json`（类型与容错归一化在 `src/data/aiBriefing.ts`）。每日同步只更新这个 JSON 文件；文件为空或字段不全时页面显示「今日简报尚未同步」，不会编造内容。
+- `.github/workflows/deploy-aliyun.yml` 在推送到 `codex/portfolio-v1`（或手动触发）时运行测试、`build:aliyun` 与静态产物校验，然后把 `dist/` 同步到阿里云 OSS 并刷新 CDN 目录缓存。同步带 `--delete`，会镜像 `dist/`，因此该 Bucket 必须专用于本站。
+- 首次启用前，在 GitHub 仓库 **Settings → Secrets and variables → Actions** 中添加：
+  - Secrets：`ALIYUN_ACCESS_KEY_ID`、`ALIYUN_ACCESS_KEY_SECRET`（建议使用最小权限 RAM 子账号：仅对本站 Bucket 的 `oss:PutObject`、`oss:ListObjects`、`oss:DeleteObject`，以及 `cdn:RefreshObjectCaches`）。
+  - Variables：`ALIYUN_OSS_BUCKET`（仅 Bucket 名称，不带 `oss://` 和路径）、`ALIYUN_REGION_ID`（Bucket 所在地域，如 `cn-shenzhen`）；`ALIYUN_CDN_DOMAIN` 可选，默认 `zhangnanai.com`。
+- 缺少任一必填项时工作流会明确失败并列出缺失名称，不会假装部署成功。添加完成后在 Actions 页手动运行一次 `Deploy Aliyun OSS + CDN` 验证，再打开 `https://zhangnanai.com/now/` 确认简报已更新。
+
 ## 1.0 assistant boundary
 
 当前 AI 助手仅使用本地预设问题与答案，不调用外部模型、不读取个人数据，也不保存会话。

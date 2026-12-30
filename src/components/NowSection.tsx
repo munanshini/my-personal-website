@@ -1,9 +1,11 @@
 import { useState } from 'react'
+import { AiBriefingSection } from './AiBriefingSection'
 import { SectionHeading } from './SectionHeading'
+import { aiBriefing, type AiBriefing } from '../data/aiBriefing'
 import type { NowItem } from '../data/portfolio'
 import { publicPath } from '../lib/publicPath'
 
-export function NowSection({ items }: { items: NowItem[] }) {
+export function NowSection({ items, briefing = aiBriefing }: { items: NowItem[]; briefing?: AiBriefing }) {
   const [page, setPage] = useState(0)
   const pageSize = 5
   const pageCount = Math.ceil(items.length / pageSize)
@@ -36,6 +38,7 @@ export function NowSection({ items }: { items: NowItem[] }) {
           <span className="font-mono text-muted">PAGE {page + 1} / {pageCount}</span>
           <div className="flex gap-2"><button type="button" onClick={() => setPage((current) => Math.max(0, current - 1))} disabled={page === 0} className="rounded-full border border-line/15 px-4 py-2 disabled:opacity-30">上一页</button><button type="button" onClick={() => setPage((current) => Math.min(pageCount - 1, current + 1))} disabled={page === pageCount - 1} className="rounded-full border border-line/15 px-4 py-2 disabled:opacity-30">下一页</button></div>
         </div>}
+        <AiBriefingSection briefing={briefing} />
       </div>
     </section>
   )
