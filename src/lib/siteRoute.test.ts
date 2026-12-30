@@ -41,8 +41,10 @@ describe('siteRoute', () => {
       '/words/interaction-design/',
       '/words/articles/openai-designers-ai-era/',
       '/words/articles/ai-pm-agent-nine-step-design/',
+      '/words/articles/muse-vs-agent-platforms/',
       '/words/openai-designers-ai-era/',
       '/words/ai-pm-agent-nine-step-design/',
+      '/words/muse-vs-agent-platforms/',
       '/work/ai-ide/',
       '/work/design-agent/',
       '/work/pdmc-ai/',
@@ -61,8 +63,10 @@ describe('siteRoute', () => {
     expect(publishedWordArticlePaths()).toEqual([
       '/words/articles/openai-designers-ai-era/',
       '/words/articles/ai-pm-agent-nine-step-design/',
+      '/words/articles/muse-vs-agent-platforms/',
       '/words/openai-designers-ai-era/',
       '/words/ai-pm-agent-nine-step-design/',
+      '/words/muse-vs-agent-platforms/',
     ])
   })
 })
