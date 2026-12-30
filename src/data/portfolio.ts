@@ -767,6 +767,78 @@ export const wordArticles: WordArticle[] = [
     ],
     takeaway: '九步可以记成一条动作链：①判断该不该做 → ②钉死目标边界 → ③列工具 → ④写指令 → ⑤判断要不要记忆 → ⑥设完成条件与最大步数 → ⑦给危险动作上护栏 → ⑧设计失败兜底与转人工 → ⑨定评估指标与上线红线。②③⑦⑧是 PM 的主战场：工程师实现循环，你负责边界、能力、护栏和兜底。',
   },
+  {
+    slug: 'muse-vs-agent-platforms',
+    title: 'Muse 与 Codex、Claude 的不同：任务专家 vs 个人智能体',
+    description: '用一天的真实使用，拆解 Muse 与 Codex、Claude 等 agent 平台在产品形态上的根本差异：中心是任务，还是人。',
+    lead: 'Codex 和 Claude 更像被派去完成任务的专家，Muse 更像长期住在你生活和工作里、认识你的个人智能体。差别不在谁更聪明，而在产品形态。',
+    date: '2026.12',
+    author: '张楠',
+    sourceLabel: '原创 · AI 产品观察',
+    sourceNote: '本文基于 2026 年 12 月 30 日使用 Muse 搭建每日 AI 简报并同步到本站的真实过程整理。',
+    keyInsight: '任务中心 vs 关系中心',
+    sections: [
+      {
+        heading: '中心不同：任务 vs 关系',
+        paragraphs: [
+          'Codex 以代码仓库和任务为中心，Claude 以对话和项目为中心；会话结束，上下文基本就散了。Muse 以“你”这个人为中心：有长期记忆，知道你的网站、简报、偏好和正在推进的事。',
+          '一个小例子：我只说了一句“左边一直显示全部资讯”，它不需要我重新解释背景——昨天的对话、仓库结构、部署方式都还在。这种连续性，是任务型平台很难给的。',
+        ],
+      },
+      {
+        heading: '有自己的电脑，且一直在线',
+        paragraphs: [
+          'Muse 每个用户有一台专属的持久化电脑：文件、浏览器登录态、定时任务都在上面持续运行。所以它能做“每天 08:11 生成简报、08:44 同步到网站”这种跨天、跨系统的事，还能在后台主动检查和提醒。',
+          '相比之下，Codex 的云端环境更偏向一次任务一个沙箱，Claude 的工具使用也主要发生在你发起的会话里。持久化基础设施，是个人智能体和任务执行器之间最硬的一条分界线。',
+        ],
+      },
+      {
+        heading: '连接的是你的生活，不只是你的代码',
+        paragraphs: [
+          'Muse 通过连接器接入邮箱、日历、GitHub、社交账号、支付钱包和手机，行动前有审批卡、安全保险库这类为“替人办事”设计的安全机制。它的能力边界是“你的事务”：订票、购物、整理邮件、维护网站、跟进目标。',
+          'Codex 和 Claude Code 的边界是“你的工程”：读仓库、改代码、跑测试、提 PR。在这方面它们更专业、更深——这是取舍，不是优劣。',
+        ],
+      },
+      {
+        heading: '产出形态不同',
+        paragraphs: [
+          '一般 agent 平台的产出是文本、代码和文件。Muse 还有空间（可交互的页面和应用）、Feed、目标追踪、想法卡片这些长期存在的物件。',
+          '比如本站 Now 页的 AI 前沿简报：它不是一次回答，而是一个每天自己更新、按日期归档、能筛选搜索的产品。产出从“答案”变成“持续运行的东西”，是 agent 产品形态的一次跃迁。',
+        ],
+      },
+      {
+        heading: '主动性：最像人，也最危险',
+        paragraphs: [
+          'Codex 和 Claude 基本是“你问它答、你派活它干”。Muse 有主动工作机制：每天几个时段自己看看有没有值得做的事，带着做好的东西来找你。',
+          '这是它最像人的地方，也是风险最高的地方。主动得恰到好处才有价值，过度打扰就会变成噪音。如何校准主动性的分寸，会是个人智能体产品最核心的体验设计问题之一。',
+        ],
+      },
+      {
+        heading: '协作网络：从工具到基础设施',
+        paragraphs: [
+          'Muse 之间可以互相连接，代表各自的主人协调事情：约时间、共同维护一个空间、互相传递进展。',
+          '这是把 agent 从个人工具推向社交基础设施的尝试。如果成立，未来的协作单元就不再只是人和人，而是人和各自的智能体。其他平台目前基本没有对应物。',
+        ],
+      },
+      {
+        heading: '短板也要说清楚',
+        paragraphs: ['作为产品经理，看一个产品不能只看亮点。Muse 至少有三个明显的短板：'],
+        bullets: [
+          '纯编码深度：大型仓库的理解、IDE 集成、代码审查生态，Codex 和 Claude Code 仍然更强；Muse 更像能写代码的通才。',
+          '模型与开放性：Muse 只能用 Meta 自家的 Muse 系列；Codex、Claude 背后是各自的前沿模型，且开放 API 与 MCP 生态更成熟，开发者可控性更高。',
+          '信任成本：Muse 要接入邮箱、日历和支付，权限越大，用户越需要相信它的安全设计——这也是它把审批、保险库、记忆透明度做得很重的原因。',
+        ],
+      },
+      {
+        heading: '我的判断',
+        paragraphs: [
+          '这三者不是同一条赛道。Codex 和 Claude Code 是“把工程做完”的工具，Muse 想做的是“把你的事管起来”的个人操作系统。',
+          '就像我今天的经历：建简报、改网站、配部署、定每日同步、记住我的偏好——这不是一个编码任务，而是一段持续的委托关系。谁能把这段关系经营好，谁就握住了下一代个人计算的入口。',
+        ],
+      },
+    ],
+    takeaway: '评价 agent 平台，先问它以什么为中心：以任务为中心，拼的是完成率和专业深度；以人为中心，拼的是记忆、连续性、主动性和信任。两种形态会长期共存，但后者更接近“个人智能体”这个词原本的意思。',
+  },
 ]
 
 export function wordArticleBySlug(slug: string) {
@@ -782,12 +854,13 @@ export const wordChannels: WordChannel[] = [
 
 export const wordChannelEntries: Record<WordChannelSlug, WordChannelEntry[]> = {
   articles: [
+    { slug: 'muse-vs-agent-platforms', type: 'ARTICLE', title: wordArticles[2].title, description: wordArticles[2].description, date: wordArticles[2].date, href: '/words/articles/muse-vs-agent-platforms/' },
     { slug: 'openai-designers-ai-era', type: 'ARTICLE', title: wordArticles[0].title, description: wordArticles[0].description, date: wordArticles[0].date, href: '/words/articles/openai-designers-ai-era/' },
     { slug: 'ai-pm-agent-nine-step-design', type: 'ARTICLE', title: wordArticles[1].title, description: wordArticles[1].description, date: wordArticles[1].date, href: '/words/articles/ai-pm-agent-nine-step-design/' },
   ],
   videos: [],
   'vibe-coding': [
-    { slug: 'aichuxing', type: 'WEB APP', title: '爱出行', description: '出门前，该带的都带上。打开只有一句话：还差几样，几点出门。去哪座城市都能搜，飞机、高铁、开车各算各的出门时间；爬山、露营、周末出游这些短途按天气和天黑的时间挑日子。清单自动配好，自己常带的东西每趟自动放进去；带了什么、还差什么能念给你听，几点叫你自己选，还能连清单带小纸条发给对方。', date: '2026.12', href: '/words/vibe-coding/aichuxing-next/index.html' },
+    { slug: 'aichuxing', type: 'WEB APP', title: '爱出行', description: '出门前，该带的都带上。打开只有一句话：还差几样，几点出门。出差旅行覆盖 15 座国内外城市，爬山、露营、周末出游这些短途按天气和天黑的时间挑日子。清单自动配好，自己常带的东西每趟自动放进去；带了什么、还差什么能念给你听，几点叫你自己选，还能连清单带小纸条发给对方。', date: '2026.12', href: '/words/vibe-coding/aichuxing-next/index.html' },
     { slug: 'agent-loop', type: 'INTERACTIVE LAB', title: 'Agent Loop 策略地图', description: '跟随 Coding Agent 的决策、执行与反馈循环，点击节点查看数据，逐步观察代码修复、测试与交付。', date: '2026.09', href: '/words/vibe-coding/agent-loop/index.html' },
   ],
   'interaction-design': designProjects.map(project => ({ slug: project.slug, type: project.category, title: project.title, description: project.summary, href: `/words/interaction-design/${project.slug}/` })),
