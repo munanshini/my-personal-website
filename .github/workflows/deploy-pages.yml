@@ -27,11 +27,13 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
-      - run: npm run build:pages
+      - run: npm run build:main
+      - run: npm run verify:static -- aliyun
       - run: node scripts/fetch-aichuxing-weather.mjs dist
         continue-on-error: true
         timeout-minutes: 5
       - uses: actions/upload-pages-artifact@v3
+
         with:
           path: dist
 
