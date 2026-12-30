@@ -50,11 +50,16 @@ describe('AiBriefingSection', () => {
     expect(screen.queryByText('最新动态')).not.toBeInTheDocument()
   })
 
-  it('filters stories by title search', () => {
+  it('filters the right column by search while the left index keeps every story', () => {
     render(<AiBriefingSection archive={[issue('2026-12-30', '一条动态')]} />)
 
     fireEvent.change(screen.getByLabelText('搜索本期标题'), { target: { value: '不存在' } })
-    expect(screen.getByText('没有匹配的动态，换个关键词试试。')).toBeInTheDocument()
+    expect(
+      screen.getByText('没有匹配的动态，换个关键词试试；也可以直接点左侧目录查看全部资讯。'),
+    ).toBeInTheDocument()
+    // The directory entry remains, so the story is still one click away.
+    expect(screen.getByText('本期目录 · 1 条')).toBeInTheDocument()
+    expect(screen.getAllByText('一条动态')).toHaveLength(1)
   })
 
   it('shows an honest empty state when no briefing has synced yet', () => {

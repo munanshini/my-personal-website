@@ -55,6 +55,18 @@ export function AiBriefingSection({ archive }: { archive: AiBriefing[] }) {
     setQuery('')
   }
 
+  // The left index always lists every story in the issue, independent of the
+  // category/search filter on the right. Clicking an entry clears any filter
+  // that would hide it, then scrolls to the story.
+  const jumpToStory = (index: number) => {
+    if (!issue) return
+    setCategory('全部')
+    setQuery('')
+    window.requestAnimationFrame(() => {
+      window.setTimeout(() => scrollToStory(storyId(issue.dateKey, index)), 30)
+    })
+  }
+
   return (
     <section aria-labelledby="ai-briefing-title" className="pt-10 sm:pt-12">
       <div className="flex flex-wrap items-start justify-between gap-4">
@@ -159,17 +171,14 @@ export function AiBriefingSection({ archive }: { archive: AiBriefing[] }) {
             {/* 本期目录：按标题索引，桌面端吸顶 */}
             <nav aria-label="本期目录" className="lg:sticky lg:top-24 lg:self-start">
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">
-                本期目录 · {visibleStories.length} 条
+                本期目录 · {issue.stories.length} 条
               </p>
-              {visibleStories.length === 0 ? (
-                <p className="mt-4 text-sm leading-6 text-muted">没有匹配的动态，换个关键词试试。</p>
-              ) : (
-                <ol className="mt-4 grid divide-y divide-line/10 border-y border-line/15">
-                  {visibleStories.map(({ story, index }) => (
+              <ol className="mt-4 grid divide-y divide-line/10 border-y border-line/15">
+                  {issue.stories.map((story, index) => (
                     <li key={storyId(issue.dateKey, index)}>
                       <button
                         type="button"
-                        onClick={() => scrollToStory(storyId(issue.dateKey, index))}
+                        onClick={() => jumpToStory(index)}
                         className="group grid w-full grid-cols-[28px_1fr] gap-2 py-3 text-left"
                       >
                         <span className="font-mono text-xs text-signal">
@@ -186,12 +195,16 @@ export function AiBriefingSection({ archive }: { archive: AiBriefing[] }) {
                       </button>
                     </li>
                   ))}
-                </ol>
-              )}
+              </ol>
             </nav>
 
             {/* 正文：按分类分组 */}
             <div className="grid content-start gap-12">
+              {visibleStories.length === 0 && (
+                <p className="border-y border-line/15 py-8 text-sm leading-6 text-muted">
+                  没有匹配的动态，换个关键词试试；也可以直接点左侧目录查看全部资讯。
+                </p>
+              )}
               {groupByCategory(visibleStories.map(({ story }) => story)).map(([groupName, stories]) => (
                 <div key={groupName}>
                   <h3 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">
