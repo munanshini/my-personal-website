@@ -64,4 +64,24 @@ export function normalizeAiBriefing(value: unknown): AiBriefing {
   }
 }
 
-export const aiBriefing: AiBriefing = normalizeAiBriefing(briefingJson)
+/**
+ * The synced JSON is an archive: `{ issues: AiBriefing[] }`, newest first.
+ * A bare single-issue object (the original format) is still accepted so a
+ * daily sync can never blank the page by writing the older shape.
+ */
+export function normalizeAiBriefingArchive(value: unknown): AiBriefing[] {
+  const rawIssues = isRecord(value) && Array.isArray(value.issues) ? value.issues : [value]
+  const byDate = new Map<string, AiBriefing>()
+  for (const raw of rawIssues) {
+    const issue = normalizeAiBriefing(raw)
+    if (issue.dateKey && issue.stories.length > 0 && !byDate.has(issue.dateKey)) {
+      byDate.set(issue.dateKey, issue)
+    }
+  }
+  return [...byDate.values()].sort((a, b) => b.dateKey.localeCompare(a.dateKey))
+}
+
+export const aiBriefingArchive: AiBriefing[] = normalizeAiBriefingArchive(briefingJson)
+
+export const aiBriefing: AiBriefing =
+  aiBriefingArchive[0] ?? { dateKey: '', verdict: '', signals: [], stories: [] }

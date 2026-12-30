@@ -34,7 +34,7 @@
 
 ## AI 前沿简报每日同步
 
-- `/now/` 页面下方的「AI 前沿简报」读取 `src/data/aiBriefing.json`（类型与容错归一化在 `src/data/aiBriefing.ts`）。每日同步只更新这个 JSON 文件并推送到 `codex/portfolio-v1`，GitHub Pages 随即自动重新部署主站；文件为空或字段不全时页面显示「今日简报尚未同步」，不会编造内容。
+- `/now/` 页面下方的「AI 前沿简报」读取 `src/data/aiBriefing.json`（归档格式 `{ issues: [...] }`，最新一期在前；类型与容错归一化在 `src/data/aiBriefing.ts`，也兼容旧的单期格式）。Now 页以二级菜单呈现：默认打开「AI 前沿简报」（按日期归档、按标题索引，可按分类筛选与搜索），可切换到「现在在做」。每日同步把新一期并入归档（同日期覆盖、保留最近 60 期）后推送到 `codex/portfolio-v1`，GitHub Pages 随即自动重新部署主站；文件为空或字段不全时页面显示「今日简报尚未同步」，不会编造内容。
 - 推送后打开 `https://zhangnanai.com/now/` 确认简报已更新。
 
 ## 1.0 assistant boundary
