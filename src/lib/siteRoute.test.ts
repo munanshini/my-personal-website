@@ -42,9 +42,11 @@ describe('siteRoute', () => {
       '/words/articles/openai-designers-ai-era/',
       '/words/articles/ai-pm-agent-nine-step-design/',
       '/words/articles/muse-vs-agent-platforms/',
+      '/words/articles/ai-2026-year-end/',
       '/words/openai-designers-ai-era/',
       '/words/ai-pm-agent-nine-step-design/',
       '/words/muse-vs-agent-platforms/',
+      '/words/ai-2026-year-end/',
       '/work/ai-ide/',
       '/work/design-agent/',
       '/work/pdmc-ai/',
@@ -64,9 +66,11 @@ describe('siteRoute', () => {
       '/words/articles/openai-designers-ai-era/',
       '/words/articles/ai-pm-agent-nine-step-design/',
       '/words/articles/muse-vs-agent-platforms/',
+      '/words/articles/ai-2026-year-end/',
       '/words/openai-designers-ai-era/',
       '/words/ai-pm-agent-nine-step-design/',
       '/words/muse-vs-agent-platforms/',
+      '/words/ai-2026-year-end/',
     ])
   })
 })
